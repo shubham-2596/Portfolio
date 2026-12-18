@@ -2272,3 +2272,161 @@ button {
     break-inside: avoid;
   }
 }
+
+
+/* ===== Floating Game Invitation ===== */
+
+.game-float-widget {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 9999;
+  font-family: inherit;
+}
+
+.game-float-button {
+  width: 64px;
+  height: 64px;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8062db, #49328c);
+  color: white;
+  font-size: 29px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(100,70,200,0.4);
+  transition: transform 0.3s ease;
+  animation: gameFloat 3s ease-in-out infinite;
+}
+
+.game-float-button:hover {
+  transform: scale(1.12) rotate(-8deg);
+}
+
+.game-float-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  background: #68e6a1;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+@keyframes gameFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Popup */
+
+.game-popup {
+  position: absolute;
+  right: 0;
+  bottom: 82px;
+  width: 320px;
+  padding: 25px;
+  border-radius: 20px;
+  background: #191727;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px) scale(0.95);
+  transform-origin: bottom right;
+  transition: 0.3s ease;
+}
+
+.game-popup.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.game-popup-close {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  background: transparent;
+  border: none;
+  color: #aaa;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.game-popup-icon {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.game-popup-tag {
+  color: #b69aff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.game-popup h3 {
+  font-size: 23px;
+  margin: 9px 0;
+  color: #fff;
+}
+
+.game-popup p {
+  color: #c2bfd0;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.game-popup-play {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  background: linear-gradient(135deg, #a98af8, #7554d2);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  transition: 0.25s;
+}
+
+.game-popup-play:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(130,95,220,0.3);
+}
+
+.game-popup-footer {
+  text-align: center;
+  color: #89859d;
+  font-size: 10px;
+  margin-top: 15px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .game-float-widget {
+    right: 16px;
+    bottom: 18px;
+  }
+
+  .game-float-button {
+    width: 56px;
+    height: 56px;
+  }
+
+  .game-popup {
+    width: min(320px, calc(100vw - 32px));
+  }
+}
+
